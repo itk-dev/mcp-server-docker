@@ -40,6 +40,8 @@ services:
       - "host.docker.internal:host-gateway"
     ports:
       - "8000"
+    environment:
+      API_KEY: ${API_KEY}
     volumes:
       - ./mcpo_config.json:/config.json
 
