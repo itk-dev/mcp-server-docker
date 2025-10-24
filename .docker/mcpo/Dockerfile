@@ -1,6 +1,16 @@
 FROM python:3.13-slim
 WORKDIR /app
-RUN pip install mcpo uv
+
+RUN apt-get update && \
+    apt-get install -y git curl npm && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g leantime-mcp
+
+RUN pip install uv
+RUN uv pip install --system "git+https://github.com/open-webui/mcpo@dev"
+#RUN pip install mcpo uv
 
 ENV API_KEY="top-secret"
 
